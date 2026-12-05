@@ -365,6 +365,8 @@ export async function handleTraffic(req, env, url, ctx) {
   }
   const data = await build(env, days, fresh);
   // 有錯誤時只快取 5 分鐘，方便設定完即刻再試
+  // 未接駁任何來源就唔快取，設定完即刻生效
+  if (!data.configured.cloudflare && !data.configured.google) return json(data, 200, { "x-cache": "skip" });
   const ttl = data.errors.length ? 300 : CACHE_TTL;
   const put = cache.put(key, new Response(JSON.stringify(data), { headers: { "cache-control": "max-age=" + ttl } })).catch(() => {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put;
