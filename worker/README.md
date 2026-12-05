@@ -71,3 +71,16 @@
 - 「自然搜尋 %」優先用 GA4 嘅 Organic Search；冇 GA4 嘅網站就用 Cloudflare referrer 估（Google、Bing、DuckDuckGo 等當自然搜尋，ChatGPT、Perplexity 等另計「AI 助手」）。
 - Search Console 用 Domain property（`sc-domain:`）時，會按網頁網址分返每個子網域。
 - Workers 免費方案每個請求最多 50 個外部請求；網站清單快取 12 小時，大約 10 個網站以內冇問題。
+
+# 收藏同步（/api/favs）
+
+痛點／靈感頁撳「☆ 收藏」嘅內容存喺同一個 D1 嘅 `favorites` 表（Worker 第一次用自動起表，唔使手動跑 schema），任何裝置都睇到同一份。密碼同文章庫一樣用 `LIB_TOKEN`；同一部裝置已經登入過 `/library` 就會自動用返，唔使再輸入。
+
+- 每部裝置第一次連上時，會將本機原有收藏自動上傳。
+- 冇網時照樣可以收藏／移除，會排隊，連線後自動同步。
+- 匯出／匯入保留做備份。
+
+API（全部要 `Authorization: Bearer <LIB_TOKEN>`）：
+- `GET /api/favs` 全部收藏
+- `POST /api/favs` `{items:[{id,kind,day,savedAt,item}]}`（相同 id 略過）
+- `DELETE /api/favs` `{id}` 或 `{ids:[...]}`

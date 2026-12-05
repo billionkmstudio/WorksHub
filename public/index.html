@@ -109,6 +109,10 @@ h3 { font-size: 16px; line-height: 1.45; margin: 0 0 4px; font-weight: 700; text
 .archive .lab { font-size: 13px; color: var(--muted); margin-right: 4px; }
 .archive a { font-family: var(--mono); font-size: 13px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); }
 .archive a[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.sync { font-size: 13px; color: var(--muted, #666); margin: 0 0 16px; }
+.tokrow { display: flex; gap: 6px; margin-top: 8px; }
+.tokrow input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); }
+.notice .chip { margin-left: 6px; }
 .notice { background: var(--warn-soft); color: var(--ink); border-radius: 6px; padding: 10px 14px; font-size: 14px; margin: 0 0 16px; border: 1px solid var(--line); }
 /* monitor */
 .band { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; margin-bottom: 20px; }
@@ -252,7 +256,7 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
 <footer class="sitefoot">
   <div class="wrap row">
     <span>© <span id="yr">2026</span> Billion Studio　僅供個人使用，保留所有權利。</span>
-    <span><a href="mailto:info@billionstudio.app">info@billionstudio.app</a>　<span class="mono">Works Hub v1.13.0</span></span>
+    <span><a href="mailto:info@billionstudio.app">info@billionstudio.app</a>　<span class="mono">Works Hub v1.14.0</span></span>
   </div>
 </footer>
 
@@ -530,8 +534,38 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
   };
   var KIND_NAME = { pain: "痛點", spark: "靈感" };
 
-  /* ---------- saved items (kept in this browser only) ---------- */
-  var memSaved = null;
+  /* ---------- saved items: local cache + server sync (/api/favs, same LIB_TOKEN as 文章庫) ---------- */
+  var memSaved = null, TOK_KEY = "wh_lib_token", Q_KEY = "wh_saved_q", SYNCED_KEY = "wh_saved_synced";
+  var syncState = "off", syncBusy = false, curPage = "";
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function token() { return lsGet(TOK_KEY) || ""; }
+  function loadQ() { try { var q = JSON.parse(lsGet(Q_KEY) || "[]"); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
+  function queue(op) { var q = loadQ(); q.push(op); lsSet(Q_KEY, JSON.stringify(q)); syncFavs(); }
+  function api(method, body) {
+    return fetch("/api/favs", { method: method, headers: { "authorization": "Bearer " + token(), "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { if (r.status === 401) { var e = new Error("401"); e.status = 401; throw e; } if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function rerender() { if (curPage === "saved" || curPage === "pain" || curPage === "spark") route(true); }
+  function syncFavs() {
+    if (!token()) { syncState = "off"; return; }
+    if (syncBusy) return;
+    syncBusy = true;
+    var p = Promise.resolve();
+    if (!lsGet(SYNCED_KEY) && loadSaved().length) p = api("POST", { items: loadSaved() });
+    p.then(function () {
+      lsSet(SYNCED_KEY, "1");
+      var q = loadQ();
+      return q.reduce(function (c, op) {
+        return c.then(function () { return op.op === "add" ? api("POST", { items: [op.x] }) : api("DELETE", { id: op.id }); })
+          .then(function () { var r = loadQ(); r.shift(); lsSet(Q_KEY, JSON.stringify(r)); });
+      }, Promise.resolve());
+    }).then(function () { return api("GET"); }).then(function (j) {
+      memSaved = j.items || []; storeSaved(); syncState = "ok";
+    }).catch(function (e) {
+      if (e.status === 401) { lsSet(TOK_KEY, null); syncState = "bad"; } else syncState = "err";
+    }).then(function () { syncBusy = false; if (loadQ().length && syncState === "ok") syncFavs(); else rerender(); });
+  }
   function loadSaved() {
     if (memSaved) return memSaved;
     try { memSaved = JSON.parse(localStorage.getItem("wh_saved") || "[]"); } catch (e) { memSaved = []; }
@@ -564,7 +598,11 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
     var all = loadSaved().slice().sort(function (a, b) { return (b.savedAt || "").localeCompare(a.savedAt || ""); });
     var list = all.filter(function (x) { return savedFilter === "all" || x.kind === savedFilter; });
     var h = "<h1>收藏</h1><p class='sub'>你在痛點和靈感頁按 ☆ 收藏的內容，不會隨每日更新消失。</p>";
-    h += '<div class="notice">收藏只存在這部裝置的這個瀏覽器，換電腦或清除瀏覽資料後不會跟著走。要搬到另一部裝置，先按「匯出」，再在另一部按「匯入」。</div>';
+    if (syncState === "ok") h += '<div class="sync ok">☁ 已同步，任何裝置登入後都看到同一份收藏。</div>';
+    else if (syncState === "err") h += '<div class="notice">暫時連不上伺服器，收藏先存在這部裝置，連線後會自動同步。<button class="chip" data-resync="1">再試</button></div>';
+    else if (syncState === "off" && token()) h += '<div class="sync">☁ 同步中…</div>';
+    else h += '<div class="notice">' + (syncState === "bad" ? "密碼不正確，請再輸入。" : "收藏現在只存在這部裝置。輸入 <code>LIB_TOKEN</code>（即文章庫的密碼）就會存到伺服器，任何裝置都看到；這部裝置已有的收藏會自動上傳。") +
+      '<div class="tokrow"><input type="password" id="favTok" placeholder="LIB_TOKEN" autocomplete="current-password"><button class="chip on" data-tok="1">開啟同步</button></div></div>';
     h += '<div class="savetools"><div class="chips">';
     [["all", "全部"], ["pain", "痛點"], ["spark", "靈感"]].forEach(function (f) {
       var c = all.filter(function (x) { return f[0] === "all" || x.kind === f[0]; }).length;
@@ -589,10 +627,20 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
       if (k >= 0) arr.splice(k, 1);
       else arr.push({ id: id, kind: kind, day: day, savedAt: new Date().toISOString(), item: it });
       storeSaved();
+      if (token()) queue(k >= 0 ? { op: "del", id: id } : { op: "add", x: arr[arr.length - 1] });
       var on = k < 0;
       t.className = "savebtn" + (on ? " on" : ""); t.textContent = on ? "★ 已收藏" : "☆ 收藏"; t.setAttribute("aria-pressed", on ? "true" : "false");
     } else if (t.dataset.del) {
-      memSaved = loadSaved().filter(function (x) { return x.id !== t.dataset.del; }); storeSaved(); route();
+      var did = t.dataset.del;
+      memSaved = loadSaved().filter(function (x) { return x.id !== did; }); storeSaved();
+      if (token()) queue({ op: "del", id: did });
+      route(true);
+    } else if (t.dataset.tok) {
+      var v = (document.getElementById("favTok") || {}).value;
+      if (!v || !v.trim()) return;
+      lsSet(TOK_KEY, v.trim()); lsSet(SYNCED_KEY, null); syncState = "off"; route(true); syncFavs();
+    } else if (t.dataset.resync) {
+      syncFavs();
     } else if (t.dataset.filter) {
       savedFilter = t.dataset.filter; route(true);
     } else if (t.dataset.export) {
@@ -608,8 +656,10 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
       try {
         var inc = JSON.parse(rd.result), arr = loadSaved(), have = {};
         arr.forEach(function (x) { have[x.id] = 1; });
-        inc.forEach(function (x) { if (x && x.id && x.kind && x.item && !have[x.id]) { arr.push(x); have[x.id] = 1; } });
+        var added = [];
+        inc.forEach(function (x) { if (x && x.id && x.kind && x.item && !have[x.id]) { arr.push(x); added.push(x); have[x.id] = 1; } });
         storeSaved(); route(true);
+        if (token() && added.length) { var q = loadQ(); q.push.apply(q, added.map(function (x) { return { op: "add", x: x }; })); lsSet(Q_KEY, JSON.stringify(q)); syncFavs(); }
       } catch (err) { alert("匯入失敗：檔案格式不正確。"); }
     };
     rd.readAsText(f.files[0]);
@@ -844,6 +894,7 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
     if (!PAGES.some(function (p) { return p[0] === page; })) { page = "today"; sub = ""; }
     document.getElementById("tabs").innerHTML = PAGES.map(function (p) { return '<a href="' + (p[2] || "#" + p[0]) + '"' + (p[0] === page ? ' aria-current="page"' : "") + ">" + p[1] + "</a>"; }).join("");
     var app = document.getElementById("app"), h;
+    curPage = page;
     if (page === "today") h = todayPage();
     else if (page === "intl") h = newsPage("intl", "國際新聞", "每日 10 則", "intl", sub);
     else if (page === "finance") h = newsPage("finance", "財經新聞", "每日 10 則", "finance", sub);
@@ -869,6 +920,9 @@ footer.f { color: var(--muted); font-size: 12px; margin-top: 28px; }
     document.addEventListener("pointermove", ycMove);
     document.addEventListener("pointerdown", ycMove);
     route();
+    syncFavs();
+    window.addEventListener("online", syncFavs);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) syncFavs(); });
   }).catch(function () {
     document.getElementById("app").innerHTML = '<p class="empty">資料載入失敗，請重新整理頁面。</p>';
   });
