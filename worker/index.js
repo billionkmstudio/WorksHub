@@ -2,8 +2,10 @@
 // Secrets: LIB_TOKEN（必須）, GEMINI_API_KEY（可選，冇就唔會自動分類）, GEMINI_MODEL（可選）
 // Binding: DB (D1)
 // /api/traffic 流量 Dashboard 見 worker/traffic.js
+// /api/favs 收藏跨裝置同步 見 worker/favs.js
 
 import { handleTraffic } from "./traffic.js";
+import { handleFavs } from "./favs.js";
 
 // 預設分類：只喺第一次用嚟起表。之後以 D1 嘅 categories 表為準（喺 /library 頁面「管理分類」改）。
 const DEFAULT_CATEGORIES = ["創業與商業", "AI 與工具", "投資理財", "技術開發", "健康生活", "靈感創意", "學習成長", "其他"];
@@ -218,6 +220,7 @@ async function analyse(env, it, errs = [], deadline) {
 async function handle(req, env, url, ctx) {
   const p = url.pathname.replace(/\/$/, "");
   if (p === "/api/traffic") return handleTraffic(req, env, url, ctx);
+  if (p === "/api/favs") return handleFavs(req, env);
   if (p === "/api/lib/categories") return handleCats(req, env);
   const m = p.match(/^\/api\/lib(?:\/([\w-]+))?(\/ai)?$/);
   if (!m) return json({ error: "not found" }, 404);

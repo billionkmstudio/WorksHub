@@ -18,3 +18,12 @@ CREATE TABLE IF NOT EXISTS categories (
   name TEXT PRIMARY KEY,
   pos  INTEGER NOT NULL DEFAULT 0
 );
+
+-- 收藏（痛點／靈感）跨裝置同步（Worker 第一次用會自動起表）
+CREATE TABLE IF NOT EXISTS favorites (
+  id       TEXT PRIMARY KEY,
+  kind     TEXT NOT NULL,
+  day      TEXT NOT NULL DEFAULT '',
+  saved_at TEXT NOT NULL,
+  item     TEXT NOT NULL
+);
