@@ -301,6 +301,13 @@ async function build(env, days, fresh) {
         const h = disc.sites.find((s) => s.tag === tag)?.host || "cf:" + tag.slice(0, 8);
         site(h).cf = data[tag];
       }
+            // 已登記但呢段時間冇 pageload 嘅網站都要顯示（0），唔好成個消失
+      const zeros = eachDay(cur[0], cur[1]).map(() => 0);
+      for (const s of disc.sites) {
+        if (data[s.tag] || !s.host) continue;
+        const x = site(s.host);
+        x.cf ||= { visits: 0, views: 0, prevVisits: 0, prevViews: 0, daily: zeros, channels: [], refs: [], paths: [], countries: [] };
+      }
     })().catch((e) => errors.push("Cloudflare：" + e.message)));
   }
 
