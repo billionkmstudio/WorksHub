@@ -22,6 +22,16 @@ const json = (o, status = 200, extra = {}) =>
 const iso = (d) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => iso(new Date(Date.parse(s + "T00:00:00Z") + n * DAY));
 const normHost = (h) => String(h || "").toLowerCase().trim().replace(/^https?:\/\//, "").replace(/[/:].*$/, "").replace(/^www\./, "");
+// Cloudflare Pages 自動開嘅 Web Analytics 網站，host 係一條 regex，例如
+// "(greetingz.pages.dev|greetingz.billionstudio.app)$"。拆開揀自訂網域，冇就用第一個。
+const cfHost = (raw) => {
+  const r = String(raw || "").trim();
+  if (!/[|()$^\\]/.test(r)) return normHost(r);
+  const hosts = r.replace(/[()^$\\]/g, "").split("|").map(normHost).filter(Boolean);
+  return hosts.find((h) => !/\.(pages|workers)\.dev$/.test(h)) || hosts[0] || "";
+};
+// 顯示名稱（冇 GA4 property 名嘅網站會顯示 hostname）
+const SITE_NAMES = { "greetingz.billionstudio.app": "Greetingz" };
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function eachDay(start, end) {
@@ -76,7 +86,7 @@ async function cfDiscover(env) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.success) return { sites: [], error: "Cloudflare 網站清單：" + ((j.errors || [])[0]?.message || "HTTP " + r.status) };
   return {
-    sites: (j.result || []).map((s) => ({ tag: s.site_tag, host: normHost(s.host || s.ruleset?.zone_name || "") })).filter((s) => s.tag),
+    sites: (j.result || []).map((s) => ({ tag: s.site_tag, host: cfHost(s.host || s.ruleset?.zone_name || "") })).filter((s) => s.tag),
   };
 }
 
@@ -349,7 +359,7 @@ async function build(env, days, fresh) {
   const hide = new Set(String(env.TRAFFIC_HIDE || "").split(",").map(normHost).filter(Boolean));
   const list = Object.values(sites)
     .filter((s) => !hide.has(s.host))
-    .map((s) => ({ ...s, name: s.names[0] || s.host }))
+    .map((s) => ({ ...s, name: s.names[0] || SITE_NAMES[s.host] || s.host }))
     .sort((a, b) => (b.cf?.visits || b.ga?.sessions || 0) - (a.cf?.visits || a.ga?.sessions || 0));
 
   return {
