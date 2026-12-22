@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 19:44",
+ "updated": "2026-12-22 13:19",
  "days": {
   "2026-10-31": {
    "note": "新聞資料日期：2026-10-30（美股收市）至 2026-10-31",
@@ -16070,6 +16070,100 @@
      "idea": "剪輯一條節奏明快的 YouTube Short / IG Reel，解構大腦適應力，討論一人工作室未來會唔會真係需要「三隻手」做嘢。",
      "src": "HN 首頁　90 則留言",
      "url": "https://news.ycombinator.com/item?id=50989948"
+    }
+   ]
+  },
+  "2026-12-22": {
+   "finance": [
+    {
+     "t": "特朗普帳戶提早獲分配SpaceX股份",
+     "h": "特朗普帳戶持有人已開始接收首批大規模分配的SpaceX股份，時間較預期為早。",
+     "s": "特朗普帳戶持有人已開始接收首批大規模分配的SpaceX股份，時間較預期為早。",
+     "k": [],
+     "full": false,
+     "src": "CNBC / BBC Business",
+     "url": "https://www.cnbc.com/2026/12/21/spacex-trump-accounts.html"
+    },
+    {
+     "t": "美國國會通過AI晶片出口限制法案",
+     "h": "美國國會因英偉達醜聞通過AI晶片出口限制法案。中國與歐盟委員會對此提出批評，中國商務部更警告若美方推進將採取反制措施。",
+     "s": "美國國會因英偉達醜聞通過AI晶片出口限制法案。中國與歐盟委員會對此提出批評，中國商務部更警告若美方推進將採取反制措施。",
+     "k": [],
+     "full": false,
+     "src": "BBC Business",
+     "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "歐盟向TikTok重罰創紀錄19億歐元",
+     "h": "歐盟委員會因TikTok應用程式具成癮性設計，向這家中國旗下的社交媒體公司開出創紀錄的19.1億歐元罰單，並下令其整改以保護用戶。",
+     "s": "歐盟委員會因TikTok應用程式具成癮性設計，向這家中國旗下的社交媒體公司開出創紀錄的19.1億歐元罰單，並下令其整改以保護用戶。",
+     "k": [],
+     "full": false,
+     "src": "The Guardian Business",
+     "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission"
+    },
+    {
+     "t": "英國11月政府借款少於預期",
+     "h": "官方數據顯示，英國政府上月借款87億英鎊，少於預期，但經濟增長已被向下修訂。",
+     "s": "官方數據顯示，英國政府上月借款87億英鎊，少於預期，但經濟增長已被向下修訂。",
+     "k": [],
+     "full": false,
+     "src": "BBC Business",
+     "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "美國10年期債息維持在5厘以上",
+     "h": "在假期縮短的交易週內，由於投資者注視關鍵通脹指標，美國國債孳息率周二變動不大，10年期債息保持在5厘以上。",
+     "s": "在假期縮短的交易週內，由於投資者注視關鍵通脹指標，美國國債孳息率周二變動不大，10年期債息保持在5厘以上。",
+     "k": [],
+     "full": false,
+     "src": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
+    },
+    {
+     "t": "美國參院年度國防法案受阻",
+     "h": "民主黨人因尋求限制特朗普進一步打擊伊朗的權限，令參議院年度國防法案以4票之差未能推進，特朗普隨後指責民主黨給予伊朗希望。",
+     "s": "民主黨人因尋求限制特朗普進一步打擊伊朗的權限，令參議院年度國防法案以4票之差未能推進，特朗普隨後指責民主黨給予伊朗希望。",
+     "k": [],
+     "full": false,
+     "src": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/22/us-iran-war-trump-defense-bill-hormuz.html"
+    },
+    {
+     "t": "英國稅務海關總署否認掩飾數據外洩",
+     "h": "英國稅務海關總署否認隱瞞850萬人數據遭黑客盜取；英國改革黨議員要求該署公開解釋為何選擇向公眾隱瞞。",
+     "s": "英國稅務海關總署否認隱瞞850萬人數據遭黑客盜取；英國改革黨議員要求該署公開解釋為何選擇向公眾隱瞞。",
+     "k": [],
+     "full": false,
+     "src": "BBC Business",
+     "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "Roblox因兒童安全承諾遭美監管機構起訴",
+     "h": "美國聯邦機構起訴遊戲平台Roblox，指控該公司在兒童安全上作出空洞承諾，並將收入置於兒童安全之上。",
+     "s": "美國聯邦機構起訴遊戲平台Roblox，指控該公司在兒童安全上作出空洞承諾，並將收入置於兒童安全之上。",
+     "k": [],
+     "full": false,
+     "src": "BBC Business",
+     "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "美國通過法案禁預測市場押注死亡與戰爭",
+     "h": "在用戶涉嫌從爭議性投注中獲利並引發嚴格審查後，美國通過法案，禁止預測市場對死亡和戰爭進行押注。",
+     "s": "在用戶涉嫌從爭議性投注中獲利並引發嚴格審查後，美國通過法案，禁止預測市場對死亡和戰爭進行押注。",
+     "k": [],
+     "full": false,
+     "src": "BBC Business",
+     "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "Capital One斥近10億美元收購Cars.com",
+     "h": "Capital One將以約9.93億美元收購Cars.com，是次收購將把其汽車業務組合擴展至現有平台之外。",
+     "s": "Capital One將以約9.93億美元收購Cars.com，是次收購將把其汽車業務組合擴展至現有平台之外。",
+     "k": [],
+     "full": false,
+     "src": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/21/capital-one-cars-dot-com-acquisition.html"
     }
    ]
   }
