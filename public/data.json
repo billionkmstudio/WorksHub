@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:12",
+ "updated": "2026-12-23 16:59",
  "days": {
   "2026-10-31": {
    "note": "新聞資料日期：2026-10-30（美股收市）至 2026-10-31",
@@ -16540,6 +16540,90 @@
      "full": false,
      "src": "MarketWatch",
      "url": "https://www.marketwatch.com/story/medicare-advantages-biggest-winner-in-2026-humanas-stock-930c862f?mod=mw_rss_topstories"
+    }
+   ],
+   "pain": [
+    {
+     "slot": "Hacker News",
+     "t": "技術社群充斥大量 AI 炒作討論，難以發掘純工程與傳統技術內容。",
+     "why": "厭倦 AI 話題的技術人員與開發者；首頁被單一主題洗版，失去以往技術論壇的多元內容，需浪費時間自行過濾。",
+     "idea": "開發瀏覽器擴充功能或免 AI 科技資訊聚合站，自動過濾所有 AI 關鍵字討論，還原乾淨的技術閱讀版面。",
+     "src": "Ask HN　575 則留言",
+     "url": "https://news.ycombinator.com/item?id=51004044"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "AI 編程工具安全限制收緊且拒絕執行指令，嚴重影響日常開發信任。",
+     "why": "長期訂閱進階 AI 工具的工程師；防護機制變更令模型動輒拒答，導致無法順暢生成或測試代碼，急需尋找可靠替代品。",
+     "idea": "提供多模型切換的開源 Agentic Coding 設定範本或諮詢服務，助開發者無縫對接非審查開源模型。",
+     "src": "Ask HN　539 則留言",
+     "url": "https://news.ycombinator.com/item?id=51002896"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "雲端服務商暗中刪除不拿客戶數據訓練 AI 的條款，引發洩密疑慮。",
+     "why": "使用雲端託管服務的企業與網站站長；服務商無預警修改聲明，用戶無法確認自身數據是否已被用於大型語言模型訓練。",
+     "idea": "製作監控主流網絡與 SaaS 平台隱私條款變更的微型通知服務，在 AI 數據授權變更時即時向用戶發出警告。",
+     "src": "Ask HN　91 則留言",
+     "url": "https://news.ycombinator.com/item?id=51016411"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "診所 AI 助理生成錯誤病歷與未服用藥物指示，威脅患者健康安全。",
+     "why": "就診病人及家屬；診所採用 AI 記錄醫患對話，卻在覆診摘要中憑空加入從未服用的處方藥物，恐引發用藥意外。",
+     "idea": "建立患者看診紀錄比對工具，讓家屬上傳診所單據與就醫筆記，自動核對並警示任何異常或新增的藥物名稱。",
+     "src": "Ask HN　21 則留言",
+     "url": "https://news.ycombinator.com/item?id=51010164"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "社交平台帳號遭無預警封禁且申訴系統失效，多年營運心血歸零。",
+     "why": "經營多年的自媒體創作者與小商戶；依賴平台接案賺取收入，但帳號突被封禁且申訴無門，導致客源與生計頓時中斷。",
+     "idea": "為中小企業及網紅建立個人網站與電郵名單備份服務，自動同步社媒內容，降低單一平台封號帶來的營運風險。",
+     "src": "Ask HN　5 則留言",
+     "url": "https://news.ycombinator.com/item?id=51002839"
+    }
+   ],
+   "spark": [
+    {
+     "slot": "Hacker News",
+     "t": "開源模型大反擊：當 Claude 審查過度，開發者正加速轉向自託管 LLM",
+     "angle": "商業 AI 的安全防線越做越窄，連正常開發測試都常被誤判封鎖。對獨立開發者而言，掌控本地或開源模型已從「選項」變成「生存剛需」。",
+     "idea": "拍攝影片或寫文章：「如何用 Ollama + DeepSeek 搭建不被控管的本地開發工作流」，並提供一鍵部署腳本。",
+     "src": "HN 首頁　512 則留言",
+     "url": "https://news.ycombinator.com/item?id=51019938"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "API 爆錯照樣扣錢？Claude JSON 格式保證失效引發開發者不滿",
+     "angle": "SaaS 產品極度依賴 LLM 的結構化 JSON 輸出，一旦 API 失敗還被計費，會直接破壞微型 SaaS 的商業模型與穩定性。",
+     "idea": "開發一個輕量級開源 Middleware 工具，專門為 LLM 輸出提供自動重試、Schema 驗證與成本退款防禦機制。",
+     "src": "HN 首頁　95 則留言",
+     "url": "https://news.ycombinator.com/item?id=51022703"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "Mac 跑大模型新突破：Rust 與 Metal 驅動 95B MoE 僅需 23GB 記憶體",
+     "angle": "Apple Silicon 的統一記憶體優勢正在被極致釋放，單機運行高規格開源模型的門檻大幅降低，獨立工作室的 AI 算力成本大減。",
+     "idea": "製作評測影片與教學：「M 系列 Mac 升級為獨立 AI 伺服器」，實測在 M2/M3 Mac 上運行大語言模型的真實表現。",
+     "src": "HN 首頁　36 則留言",
+     "url": "https://news.ycombinator.com/item?id=51022963"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "當 AI 成爲唯一作業系統：過度安全管制會否引領科技走向烏托邦或極權？",
+     "angle": "隨著 AI 接管所有 App 與使用者介面，防護欄（Guardrails）不再只是過濾器，而是掌握了人類資訊存取與決策的絕對控制權。",
+     "idea": "製作深度分析內容或 Podcast：「App 時代即將終結？當 AI 變成 OS，中小企業與開發者該如何佈局 UI/UX 的轉型」。",
+     "src": "HN 首頁　281 則留言",
+     "url": "https://news.ycombinator.com/item?id=51020354"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "擱置 15 年的網頁遊戲提案，獨自一人靠 AI 工具在幾天內成功上線",
+     "angle": "AI 程式助手最大的價值不是替換工程師，而是讓一人工作室能將積壓多年、因成本過高而作罷的點子迅速產品化。",
+     "idea": "推出 YouTube 實境紀錄系列：「一週一人實戰：用 AI 將舊點子變現」，展示從概念設計到上線部署的全過程。",
+     "src": "HN 首頁　21 則留言",
+     "url": "https://news.ycombinator.com/item?id=51021826"
     }
    ]
   }
