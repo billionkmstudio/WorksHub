@@ -6,7 +6,7 @@
 //   CF_ACCOUNT_ID, CF_ANALYTICS_TOKEN  — Cloudflare API token，權限「Account Analytics: Read」
 //   GOOGLE_SA_JSON                     — Google service account JSON 全文（GA4 + GSC 共用）
 // Vars（可選）：
-//   TRAFFIC_HIDE — 逗號分隔，唔想顯示嘅 hostname
+//   TRAFFIC_HIDE — 逗號分隔，唔想顯示嘅 hostname，或者冇網址嘅 GA4 property 名（加落 DEFAULT_HIDE 之上）
 
 const CACHE_TTL = 3600; // 結果快取 1 小時
 const DISCOVERY_TTL = 12 * 3600; // 網站清單快取 12 小時
@@ -32,6 +32,15 @@ const cfHost = (raw) => {
 };
 // 顯示名稱（冇 GA4 property 名嘅網站會顯示 hostname）
 const SITE_NAMES = { "greetingz.billionstudio.app": "Greetingz" };
+// 預設唔顯示：webward.app 只係轉址去 webward.co.uk；「WorksHub Traffic」係冇網站嘅 GA4 property
+const DEFAULT_HIDE = ["webward.app", "WorksHub Traffic"];
+export function hiddenFilter(extra) {
+  const raw = [...DEFAULT_HIDE, ...String(extra || "").split(",")].map((x) => x.trim()).filter(Boolean);
+  const hosts = new Set(raw.map(normHost).filter(Boolean));
+  const names = new Set(raw.map((x) => x.toLowerCase()));
+  // 名稱只對冇網址嘅 GA4 property（host 係 "ga:<id>"）有效，費事誤收真網站
+  return (s) => hosts.has(s.host) || (s.host.startsWith("ga:") && s.names.some((n) => names.has(String(n).trim().toLowerCase())));
+}
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function eachDay(start, end) {
@@ -356,9 +365,9 @@ async function build(env, days, fresh) {
 
   await Promise.all(tasks);
 
-  const hide = new Set(String(env.TRAFFIC_HIDE || "").split(",").map(normHost).filter(Boolean));
+  const hidden = hiddenFilter(env.TRAFFIC_HIDE);
   const list = Object.values(sites)
-    .filter((s) => !hide.has(s.host))
+    .filter((s) => !hidden(s))
     .map((s) => ({ ...s, name: s.names[0] || SITE_NAMES[s.host] || s.host }))
     .sort((a, b) => (b.cf?.visits || b.ga?.sessions || 0) - (a.cf?.visits || a.ga?.sessions || 0));
 

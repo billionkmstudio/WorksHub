@@ -64,7 +64,7 @@
 5. **Search Console**：每個 property → 設定 → 使用者和權限 → 新增使用者，同一個 email，權限「受限」。
 
 ### 可選
-- `TRAFFIC_HIDE`：逗號分隔嘅 hostname，唔想喺 Dashboard 顯示（例如測試網站）。可以用 `wrangler secret put` 或者 Cloudflare 介面嘅 Variables 設定。
+- `TRAFFIC_HIDE`：逗號分隔嘅 hostname，或者冇網址嘅 GA4 property 名，唔想喺 Dashboard 顯示（例如測試網站）。`webward.app`（轉址）同「WorksHub Traffic」已經預設隱藏（`worker/traffic.js` 嘅 `DEFAULT_HIDE`）。可以用 `wrangler secret put` 或者 Cloudflare 介面嘅 Variables 設定。
 
 ## 說明
 - 數據計到琴日為止。Search Console 本身慢 2–3 日，最近幾日嘅點擊會偏低。
