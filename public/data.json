@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 15:56",
+ "updated": "2026-12-26 18:25",
  "days": {
   "2026-10-31": {
    "note": "新聞資料日期：2026-10-30（美股收市）至 2026-10-31",
@@ -17646,6 +17646,90 @@
      "full": true,
      "src": "BBC Business",
      "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+    }
+   ],
+   "pain": [
+    {
+     "slot": "Hacker News",
+     "t": "我開發了優秀的獨立工具卻無人使用，缺乏推廣管道與真實用戶。",
+     "why": "獨立開發者與小團隊耗費大量精力寫程式，但缺乏行銷資源與管道，產品在競爭激烈的市場中無人問津。",
+     "idea": "提供微型 SaaS 自動化短影片生成服務，將 GitHub 專案或產品頁面自動轉為 Demo 影片並分發至 Social 平台。",
+     "src": "Ask HN　352 則留言",
+     "url": "https://news.ycombinator.com/item?id=51061881"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "第三方平台在無預警下刪除我多年累積的代碼儲存庫，導致專案資料遺失。",
+     "why": "個人開發者常將舊專案託管於雲端平台，因長期未登入而遭遇無預警清空，遺失寶貴的數位資產。",
+     "idea": "開發一款輕量級跨平台 Git 自動備份工具，定期將各平台的儲存庫自動拉取並加密同步至個人 S3 或雲端硬碟。",
+     "src": "Ask HN　76 則留言",
+     "url": "https://news.ycombinator.com/item?id=51048950"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "企業資料外洩事件頻傳，但我無法有效盤點並清理長期未用的舊帳號與授權。",
+     "why": "個人與小企業在眾多線上服務留下了帳號與個人資料，但缺乏簡單工具梳理權限與刪除過期帳戶，引發資安疑慮。",
+     "idea": "推出一款隱私清查小工具，透過掃描郵件歷史自動辨識註冊過的服務，並協助一鍵發送資安刪除帳號申請範本。",
+     "src": "Ask HN　97 則留言",
+     "url": "https://news.ycombinator.com/item?id=51050386"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "每月訂閱的高級 AI 模型 Token 額度用不完，在重置前白白浪費。",
+     "why": "訂閱高階 AI 服務的開發者與創作者，在每月結算日前常剩餘大量額度，缺乏自動化工具來善用這些剩餘資源。",
+     "idea": "開發一款自動化排程工具，在 Token 額度到期前自動對指定 Git 專案進行代碼重構、補全文件或安全漏洞掃描。",
+     "src": "Ask HN　27 則留言",
+     "url": "https://news.ycombinator.com/item?id=51053043"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "AI 生成大量程式碼導致審查極度疲勞，難以確保產出品質與邏輯正確。",
+     "why": "工程師在 AI 工具輔助下產碼速度大增，但逐行審查耗時費力，僅能略讀簡化，容易遺漏致命邏輯錯誤。",
+     "idea": "建立一款 AI Code Review 摘要外掛，自動對比程式碼變更並抓出隱含假設、邏輯漏洞與高風險修改點。",
+     "src": "Ask HN　6 則留言",
+     "url": "https://news.ycombinator.com/item?id=51052260"
+    }
+   ],
+   "spark": [
+    {
+     "slot": "Hacker News",
+     "t": "頂級 AI 模型大幅縮水，筆電離線運行只慢頂規一年",
+     "angle": "以前中小企嫌雲端 AI 貴兼洩密，如今平價筆電已能本地跑近旗艦模型，正是接案幫客部署「私有化 AI」的黃金期。",
+     "idea": "拍片實測用 M 系列 MacBook 本地跑開源模型處理香港公司財務與合約，兼出開源部署教學吸引企業諮詢。",
+     "src": "HN 首頁　101 則留言",
+     "url": "https://news.ycombinator.com/item?id=51062875"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "網上鼓吹「不必再讀 Code」，資深工程師為何強烈反對？",
+     "angle": "Vibe Coding 當道，好多人以為靠 Prompt 就搞掂，但現實中 Debug 與系統架構依然靠「讀 Code」功力見真章。",
+     "idea": "製作一集 YouTube「AI 時代點樣讀 Code」心法，展示如何用 AI 解釋冷門 Codebase，主打教新手避坑。",
+     "src": "HN 首頁　77 則留言",
+     "url": "https://news.ycombinator.com/item?id=51063238"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "歷經二十年重構，去中心化抗審查始祖 Freenet 1.0 登場",
+     "angle": "在數據受審查與雲端平台隨時封鎖的時代，點對點抗審查技術對注重隱私的港人與小型獨立發布者特別有吸引力。",
+     "idea": "寫篇技術科普文對比 IPFS、Tor 與 Freenet，並示範點樣將靜態個人 Blog 鏡像部署上去做永久備份。",
+     "src": "HN 首頁　495 則留言",
+     "url": "https://news.ycombinator.com/item?id=51052051"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "廉價 ESP 觸控芒配 Home Assistant，極速自製智能桌面中控",
+     "angle": "英國冬日電費貴，海外港人又熱衷智能家居，幾十鎊成本 DIY 輕量實體儀表板，門檻低且吸睛度極高。",
+     "idea": "拍短片教人用十幾英鎊開發板整一個「WFH 辦公桌中控台」，兼放開源 UI template 吸引關注與接單訂製。",
+     "src": "HN 首頁　51 則留言",
+     "url": "https://news.ycombinator.com/item?id=51059526"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "單一 AI 模型隨時暗中降級，獨立開發者如何防止被綁死？",
+     "angle": "許多一人工作室將產品邏輯死綁在單一模型上，一旦 API 微調或降速就會重傷，建立多模型容錯架構已是剛需。",
+     "idea": "寫一個極簡開源 Prompt 回歸測試工具（CLI），幫 Solo Dev 自動比對不同供應商輸出的一致性。",
+     "src": "HN 首頁　100 則留言",
+     "url": "https://news.ycombinator.com/item?id=51062162"
     }
    ]
   }
