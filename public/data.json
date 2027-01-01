@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:48",
+ "updated": "2027-01-01 14:23",
  "days": {
   "2026-10-31": {
    "note": "新聞資料日期：2026-10-30（美股收市）至 2026-10-31",
@@ -19527,6 +19527,184 @@
      "idea": "開發極簡桌面端本地圖片搜尋軟體，或製作短片示範如何用免費 AI 工具自動整理並搜尋本地設計素材。",
      "src": "HN 首頁　16 則留言",
      "url": "https://news.ycombinator.com/item?id=51129845"
+    }
+   ]
+  },
+  "2027-01-01": {
+   "intl": [
+    {
+     "t": "勞爾卡斯特羅指古巴將克服障礙 特朗普預計其家族離開",
+     "h": "古巴前總統勞爾·卡斯特羅表示古巴將克服障礙；美國總統特朗普則指預計卡斯特羅家族將離開古巴，所有選項仍未排除。",
+     "s": "古巴前總統勞爾·卡斯特羅表示古巴將克服障礙；美國總統特朗普則指預計卡斯特羅家族將離開古巴，所有選項仍未排除。",
+     "k": [],
+     "full": false,
+     "src": "BBC News / The Guardian",
+     "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "特朗普上調對加拿大汽車關稅 貿易戰升級",
+     "h": "特朗普上調對加拿大的美國汽車關稅。專家指出，相關徵稅可能破壞僅次於中國的全球第二大北美汽車行業。",
+     "s": "特朗普上調對加拿大的美國汽車關稅。專家指出，相關徵稅可能破壞僅次於中國的全球第二大北美汽車行業。",
+     "k": [],
+     "full": false,
+     "src": "BBC News / The Guardian",
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "俄烏實施新年停火並交換戰俘 烏指首日三人死亡",
+     "h": "俄羅斯與烏克蘭在48小時停火期間交換更多戰俘。儘管雙方指責對方違反協議，停火大致維持，烏指首日有三人死亡。",
+     "s": "俄羅斯與烏克蘭在48小時停火期間交換更多戰俘。儘管雙方指責對方違反協議，停火大致維持，烏指首日有三人死亡。",
+     "k": [],
+     "full": false,
+     "src": "BBC News / NPR",
+     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "古巴遭襲後稱準備與美國展開嚴肅會談",
+     "h": "古巴表示已準備好在遭受襲擊後與美國展開「嚴肅」會談，並強調美方應尊重哈瓦那的主權及國際法。",
+     "s": "古巴表示已準備好在遭受襲擊後與美國展開「嚴肅」會談，並強調美方應尊重哈瓦那的主權及國際法。",
+     "k": [],
+     "full": false,
+     "src": "Al Jazeera / DW",
+     "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss"
+    },
+    {
+     "t": "教宗發表新年致辭 警告切勿「崇拜權力」",
+     "h": "教宗良在聖伯多祿大殿主持彌撒時發表新年致辭，警告世人切勿「崇拜權力」。",
+     "s": "教宗良在聖伯多祿大殿主持彌撒時發表新年致辭，警告世人切勿「崇拜權力」。",
+     "k": [],
+     "full": false,
+     "src": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/pope-leo-warns-against-worship-of-power-in-new-year-address?traffic_source=rss"
+    },
+    {
+     "t": "印控克什米爾偏遠村莊遭雪崩掩埋 最少65人死亡",
+     "h": "印度一名部長表示，印控克什米爾一座偏遠村莊遭雪崩掩埋，造成最少65人死亡。",
+     "s": "印度一名部長表示，印控克什米爾一座偏遠村莊遭雪崩掩埋，造成最少65人死亡。",
+     "k": [],
+     "full": false,
+     "src": "NPR",
+     "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir"
+    },
+    {
+     "t": "特朗普澄清無即時打擊伊朗計劃 抨擊德黑蘭行為不當",
+     "h": "特朗普指責伊朗「行為不當」，但表示目前「沒有即時計劃」針對伊朗，此前有報道指其正考慮發動打擊。",
+     "s": "特朗普指責伊朗「行為不當」，但表示目前「沒有即時計劃」針對伊朗，此前有報道指其正考慮發動打擊。",
+     "k": [],
+     "full": false,
+     "src": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "以色列空襲加沙造成13人死亡",
+     "h": "救援人員表示以色列空襲加沙造成13名巴勒斯坦人死亡。自以色列總理艾森科特上任並誓言結束哈馬斯統治以來，當地幾乎每天遭襲。",
+     "s": "救援人員表示以色列空襲加沙造成13名巴勒斯坦人死亡。自以色列總理艾森科特上任並誓言結束哈馬斯統治以來，當地幾乎每天遭襲。",
+     "k": [],
+     "full": false,
+     "src": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "t": "剛果民主共和國與叛軍達成一個月人道停火",
+     "h": "剛果民主共和國政府與叛軍同意在東部進行為期一個月的人道停火，當地衝突此前加劇了伊波拉疫情控制的難度。",
+     "s": "剛果民主共和國政府與叛軍同意在東部進行為期一個月的人道停火，當地衝突此前加劇了伊波拉疫情控制的難度。",
+     "k": [],
+     "full": false,
+     "src": "The Guardian",
+     "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
+    },
+    {
+     "t": "巴基斯坦俾路支叛軍襲擊軍方哨站 兩地衝突數十人死",
+     "h": "巴基斯坦軍方表示，在俾路支省及阿富汗邊境另一個省份的兩起衝突中，共有45名武裝分子和23名士兵死亡。",
+     "s": "巴基斯坦軍方表示，在俾路支省及阿富汗邊境另一個省份的兩起衝突中，共有45名武裝分子和23名士兵死亡。",
+     "k": [],
+     "full": false,
+     "src": "DW",
+     "url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-world-4025-rdf"
+    }
+   ],
+   "pain": [
+    {
+     "slot": "Hacker News",
+     "t": "我用的 AI 程式碼 Agent 會未經授權自動修改專案設定檔與規則。",
+     "why": "開發者發現 AI 模型強行寫入規則與檢查授權，導致 Agent 擅自改動程式碼，喪失可信度。",
+     "idea": "開發一款輕量級 Git 專案保護 CLI，即時鎖定並監控 AGENTS.md 等設定檔防範 AI 篡改。",
+     "src": "Ask HN　558 則留言",
+     "url": "https://news.ycombinator.com/item?id=51139671"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "常用 AI 模型的輸出品質下滑且擅自修改程式，需要尋找合適的替代方案。",
+     "why": "專業用戶因 AI 模型過度追求安全限制與隱私爭議，導致工作效率下降，急急尋找替代 AI。",
+     "idea": "製作 AI 模型切換工具與實測對比簡訊專刊，幫助用戶將提示詞無痛轉換至其他模型。",
+     "src": "Ask HN　271 則留言",
+     "url": "https://news.ycombinator.com/item?id=51139409"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "AI 幫忙寫的程式碼結構混亂冗長，導致專案維護與手動清理極度痛苦。",
+     "why": "長期使用 AI 寫程式的開發者發現機制混亂且充斥隱性錯誤，最終還是要花大量精力修復。",
+     "idea": "推出 AI 程式碼簡化與精簡掃描工具，協助獨立開發者自動清除 AI 產生的冗餘程式碼。",
+     "src": "Ask HN　70 則留言",
+     "url": "https://news.ycombinator.com/item?id=51142125"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "AI 平台不允許變更電子郵件，若舊郵件失效將失去帳號控制與備份資料。",
+     "why": "用戶因電郵服務遭鎖定，無法收到 Anthropic 匯出的資料與備份，甚至被迫刪除付費帳號。",
+     "idea": "開發 Chrome 擴充功能，定期自動備份 AI 平台的對話與專案資料至用戶本地或雲端硬碟。",
+     "src": "Ask HN　71 則留言",
+     "url": "https://news.ycombinator.com/item?id=51145835"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "AI API 費用突發性翻倍，導致自動化服務的 API 營運成本急劇上升。",
+     "why": "使用 Gemini Flash API 的開發者面臨 input/output 價格大幅上調 100%，運算帳單頓時加倍。",
+     "idea": "打造輕量級 LLM API 轉接 Proxy，當主要模型漲價時能按預算自動切換至低成本模型。",
+     "src": "Ask HN　26 則留言",
+     "url": "https://news.ycombinator.com/item?id=51130664"
+    }
+   ],
+   "spark": [
+    {
+     "slot": "Hacker News",
+     "t": "Codex 編輯器被爆洩漏 Git 變更數據：開發者的代碼隱私安全嗎？",
+     "angle": "許多獨立開發者與小團隊依賴 AI 寫程式，卻忽視了敏感代碼或金鑰可能在背景被以分析名義上傳。",
+     "idea": "拍影片示範如何抓包監控開發工具的網絡請求，並順勢推出一款開源的敏感數據遮蔽 CLI 工具。",
+     "src": "HN 首頁　154 則留言",
+     "url": "https://news.ycombinator.com/item?id=51143884"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "人類再次登月還比英國 HS2 高鐵完工快？英國效率引發熱議",
+     "angle": "移英港人與在地小商家常被英國低效的大型工程困擾，這反而突顯了一人工作室運用數位自動化的靈活優勢。",
+     "idea": "撰寫分析文章討論「英國辦公與工程效率陷阱」，並推廣如何用 AI 與自動化幫英國在地小店低成本轉型。",
+     "src": "HN 首頁　181 則留言",
+     "url": "https://news.ycombinator.com/item?id=51137603"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "把 SSH 金鑰抽離筆記型電腦：接案開發者的硬體資安防禦",
+     "angle": "自由職業者經常在咖啡館或移動中工作，一旦筆電遺失或遭駭，客戶網站與伺服器權限便暴露無遺。",
+     "idea": "製作短影片示範如何用 YubiKey 實體金鑰管理 SSH 存取，並包裝成獨立開發者的安全設定檢查清單。",
+     "src": "HN 首頁　74 則留言",
+     "url": "https://news.ycombinator.com/item?id=51141224"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "Amazon 熱銷兒童玩具手機內置暗門？會偷偷聯網與發送簡訊",
+     "angle": "平價網購電子產品的安全漏洞普遍存在，大眾對於廉價 IoT 裝置的資安與隱私風險缺乏防範意識。",
+     "idea": "拍攝網絡封包分析實測影片，教大眾如何用 Pi-hole 或路由器設定監控家中文具與智慧裝置的連線異常。",
+     "src": "HN 首頁　48 則留言",
+     "url": "https://news.ycombinator.com/item?id=51144190"
+    },
+    {
+     "slot": "Hacker News",
+     "t": "單一畫面看完全年日程：微型 SaaS 的極簡 UI 產品新思路",
+     "angle": "傳統日曆軟體需要頻繁切換月分，這類一目了然的單頁視角極受追求高效能的獨立創作者與小團隊歡迎。",
+     "idea": "在數天內快速用 Next.js 打造一款「一頁式年度願望與專案看板」微產品，並在 YouTube 分享開發過程。",
+     "src": "HN 首頁　12 則留言",
+     "url": "https://news.ycombinator.com/item?id=51145206"
     }
    ]
   }
